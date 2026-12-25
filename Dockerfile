@@ -1,9 +1,6 @@
 FROM debian:bookworm-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip \
-    && curl -sLO https://githubusercontent.com \
-    && chmod +x install && ./install && rm install \
-    && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip     && curl -sLO https://raw.githubusercontent.com/babashka/babashka/master/install     && chmod +x install && ./install && rm install     && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

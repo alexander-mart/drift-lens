@@ -1,7 +1,6 @@
 (ns drift-lens.server
   (:require [babashka.pods :as pods]
             [clojure.java.io :as io]
-            [clojure.string :as str]
             [org.httpkit.server :as http]
             [drift-lens.core :as core]))
 
@@ -22,26 +21,22 @@
                :where [?e :card/id]]
              (d/db conn))))
 
-(def cdn-tailwind  (str "https://" "https://tailwindcss.com"))
-(def cdn-scittle   (str "https://" "cdn.jsdelivr.net/npm/" "scittle@0.6.17/dist/scittle.js"))
-(def cdn-replicant (str "https://" "cdn.jsdelivr.net/npm/" "scittle@0.6.17/dist/scittle.replicant.js"))
-
 (def index-html
-  (str "<!DOCTYPE html>
+  "<!DOCTYPE html>
 <html lang=\"ru\">
 <head>
   <meta charset=\"UTF-8\">
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
   <title>Drift Lens — Strategic Radar</title>
-  <script src=\"" cdn-tailwind "\"></script>
-  <script src=\"" cdn-scittle "\"></script>
-  <script src=\"" cdn-replicant "\"></script>
+  <script src=\"https://cdn.tailwindcss.com\"></script>
+  <script src=\"https://cdn.jsdelivr.net/npm/scittle@0.6.17/dist/scittle.js\"></script>
+  <script src=\"https://cdn.jsdelivr.net/npm/scittle@0.6.17/dist/scittle.replicant.js\"></script>
   <script type=\"application/x-scittle\" src=\"/app.cljs\"></script>
 </head>
 <body class=\"bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30\">
   <div id=\"app\"></div>
 </body>
-</html>"))
+</html>")
 
 (defn handler [conn {:keys [request-method uri body query-string]}]
   (case [request-method uri]
