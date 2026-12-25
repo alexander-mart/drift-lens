@@ -22,8 +22,8 @@
                :where [?e :card/id]]
              (d/db conn))))
 
-(def cdn-tailwind (str "https://" "https://tailwindcss.com"))
-(def cdn-scittle  (str "https://" "cdn.jsdelivr.net/npm/" "scittle@0.6.17/dist/scittle.js"))
+(def cdn-tailwind  (str "https://" "https://tailwindcss.com"))
+(def cdn-scittle   (str "https://" "cdn.jsdelivr.net/npm/" "scittle@0.6.17/dist/scittle.js"))
 (def cdn-replicant (str "https://" "cdn.jsdelivr.net/npm/" "scittle@0.6.17/dist/scittle.replicant.js"))
 
 (def index-html
@@ -74,6 +74,6 @@
 (defn -main [& _]
   (let [port (Integer/parseInt (or (System/getenv "PORT") "3000"))
         conn (init-db!)]
-    (println (str "Drift Lens running on port " port " | DB: " db-path))
-    (http/run-server #(handler conn %) {:port port})
+    (println (str "Drift Lens listening on 0.0.0.0:" port " | DB: " db-path))
+    (http/run-server #(handler conn %) {:ip "0.0.0.0" :port port})
     @(promise)))

@@ -1,8 +1,12 @@
-FROM babashka/babashka:latest
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip \
+    && curl -sLO https://githubusercontent.com \
+    && chmod +x install && ./install && rm install \
+    && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Предзагрузка pod huahaiy/datalevin при сборке образа (для мгновенного старта)
 RUN bb -e "(require '[babashka.pods :as pods]) (pods/load-pod 'huahaiy/datalevin \"0.9.18\")"
 
 COPY bb.edn .
