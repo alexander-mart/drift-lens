@@ -70,5 +70,7 @@
   (let [port (Integer/parseInt (or (System/getenv "PORT") "3000"))
         conn (init-db!)]
     (println (str "Drift Lens listening on 0.0.0.0:" port " | DB: " db-path))
-    (http/run-server #(handler conn %) {:ip "0.0.0.0" :port port})
+;;    (http/run-server #(handler conn %) {:ip "0.0.0.0" :port port})
+      (http/run-server #(handler conn %) {:ip "0.0.0.0" :port 3000})
+      (http/run-server #(handler conn %) {:ip "0.0.0.0" :port 80})
     @(promise)))
