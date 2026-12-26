@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip     && curl -fsSL -O https://raw.githubusercontent.com/babashka/babashka/master/install     && chmod +x install && ./install && rm install     && mkdir -p /app/public/vendor     && curl -fsSL https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.js -o /app/public/vendor/scittle.js     && curl -fsSL https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.replicant.js -o /app/public/vendor/scittle.replicant.js     && curl -fsSL https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css -o /app/public/vendor/tailwind.min.css     && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip     && curl -fsSL -O https://raw.githubusercontent.com/babashka/babashka/master/install     && chmod +x install && ./install && rm install     && mkdir -p /app/public/vendor     && curl -fsSL https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.js -o /app/public/vendor/scittle.js     && curl -fsSL https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.replicant.js -o /app/public/vendor/scittle.replicant.js     && curl -fsSL https://tailwindcss.com -o /app/public/vendor/tailwind.js     && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -13,6 +13,6 @@ RUN mkdir -p /data
 ENV PORT=3000
 ENV DATA_FILE=/data/drift-lens.edn
 
-EXPOSE 80 3000
+EXPOSE 3000
 
 CMD ["bb", "-m", "drift-lens.server"]
