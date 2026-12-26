@@ -1,12 +1,12 @@
 FROM debian:bookworm-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip     && curl -fsSL -O https://raw.githubusercontent.com/babashka/babashka/master/install     && chmod +x install && ./install && rm install     && mkdir -p /app/public/vendor     && curl -fsSL https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.js -o /app/public/vendor/scittle.js     && curl -fsSL https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.replicant.js -o /app/public/vendor/scittle.replicant.js     && curl -fsSL https://tailwindcss.com -o /app/public/vendor/tailwind.js     && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip     && curl -fsSL -O https://raw.githubusercontent.com/babashka/babashka/master/install     && chmod +x install && ./install && rm install     && apt-get purge -y curl unzip && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY bb.edn .
 COPY src ./src
-COPY public/app.cljs ./public/app.cljs
+COPY public ./public
 
 RUN mkdir -p /data
 

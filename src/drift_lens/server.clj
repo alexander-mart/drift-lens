@@ -27,22 +27,16 @@
 <head>
   <meta charset=\"UTF-8\">
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-  <title>Drift Lens — Strategic Radar</title>
-  <script src=\"/vendor/tailwind.js\"></script>
-  <script src=\"/vendor/scittle.js\"></script>
-  <script src=\"/vendor/scittle.replicant.js\"></script>
+  <title>Drift Lens</title>
+  <script src=\"https://cdn.tailwindcss.com\"></script>
+  <script src=\"https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.js\"></script>
+  <script src=\"https://cdn.jsdelivr.net/npm/scittle@0.8.34/dist/scittle.replicant.js\"></script>
   <script type=\"application/x-scittle\" src=\"/app.cljs\"></script>
 </head>
-<body class=\"bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30\">
+<body class=\"bg-slate-950 text-slate-100 min-h-screen antialiased\">
   <div id=\"app\"></div>
 </body>
 </html>")
-
-(defn serve-file [path content-type]
-  (let [f (io/file path)]
-    (if (.exists f)
-      {:status 200 :headers {"Content-Type" content-type} :body (slurp f)}
-      {:status 404 :body (str "Missing file: " path)})))
 
 (defn route [{:keys [request-method uri body query-string]}]
   (case [request-method uri]
@@ -50,16 +44,7 @@
     {:status 200 :headers {"Content-Type" "text/html; charset=utf-8"} :body index-html}
 
     [:get "/app.cljs"]
-    (serve-file "public/app.cljs" "application/x-scittle; charset=utf-8")
-
-    [:get "/vendor/tailwind.js"]
-    (serve-file "public/vendor/tailwind.js" "application/javascript; charset=utf-8")
-
-    [:get "/vendor/scittle.js"]
-    (serve-file "public/vendor/scittle.js" "application/javascript; charset=utf-8")
-
-    [:get "/vendor/scittle.replicant.js"]
-    (serve-file "public/vendor/scittle.replicant.js" "application/javascript; charset=utf-8")
+    {:status 200 :headers {"Content-Type" "application/x-scittle; charset=utf-8"} :body (slurp (io/file "public/app.cljs"))}
 
     [:get "/api/cards"]
     {:status 200 :headers {"Content-Type" "application/edn; charset=utf-8"} :body (pr-str (all-cards))}
