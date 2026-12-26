@@ -4,8 +4,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 
 WORKDIR /app
 
-RUN bb -e "(require '[babashka.pods :as pods]) (pods/load-pod 'huahaiy/datalevin \"0.9.18\")"
-
 COPY bb.edn .
 COPY src ./src
 COPY public/app.cljs ./public/app.cljs
@@ -13,7 +11,7 @@ COPY public/app.cljs ./public/app.cljs
 RUN mkdir -p /data
 
 ENV PORT=3000
-ENV DATA_DIR=/data/drift-lens
+ENV DATA_FILE=/data/drift-lens.edn
 
 EXPOSE 80 3000
 
