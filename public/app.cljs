@@ -1,6 +1,6 @@
 (ns drift-lens.app
   (:require [replicant.dom :as r]
-            [cljs.reader :as reader]))
+            [clojure.edn :as edn]))
 
 (defonce state
   (atom {:cards []
@@ -24,7 +24,7 @@
 (defn fetch-cards! []
   (-> (js/fetch "/api/cards")
       (.then #(.text %))
-      (.then #(swap! state assoc :cards (reader/read-string %)))))
+      (.then #(swap! state assoc :cards (edn/read-string %)))))
 
 (defn save-card! [card]
   (-> (js/fetch "/api/cards" #js {:method "POST" :body (pr-str card)})
